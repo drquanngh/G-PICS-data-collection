@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hệ thống thu thập số liệu G-PICS | BV Lão khoa TW</title>
+    <title>Hệ thống G-PICS Toàn diện | BV Lão khoa TW</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style>
         .section-card { @apply bg-white p-6 rounded-xl shadow-sm border border-gray-100 mb-6; }
@@ -17,14 +17,15 @@
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans antialiased pb-12">
 
+    <!-- Header -->
     <header class="bg-blue-900 text-white shadow-md sticky top-0 z-50">
         <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-2">
             <div>
                 <p class="text-xs uppercase tracking-wider opacity-80 font-medium">Bộ Y tế — Bệnh viện Lão khoa Trung ương</p>
-                <h1 class="text-xl font-bold tracking-tight">HỆ THỐNG THU THẬP SỐ LIỆU NGHIÊN CỨU G-PICS v1.0</h1>
+                <h1 class="text-xl font-bold tracking-tight">HỆ THỐNG THU THẬP SỐ LIỆU DỌC G-PICS (T0 - T4)</h1>
             </div>
             <div class="text-right text-xs opacity-90">
-                <p>Nghiên cứu: Đơn nguyên Hậu hồi sức đa chuyên khoa dự phòng PICS</p>
+                <p>Theo dõi PICS: Thể chất — Nhận thức — Tâm thần</p>
             </div>
         </div>
     </header>
@@ -32,440 +33,273 @@
     <main class="max-w-6xl mx-auto px-4 mt-6">
         <form id="gPicsForm" class="space-y-6">
             
+            <!-- THÔNG TIN HÀNH CHÍNH & MỐC THEO DÕI -->
             <div class="section-card bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200">
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
                     <div>
-                        <label class="form-label">Mã BN nghiên cứu <span class="text-red-500">*</span></label>
-                        <input type="text" id="ma_bn" required class="form-input" placeholder="Ví dụ: LKTW-001">
+                        <label class="form-label text-blue-900">MÃ BỆNH NHÂN <span class="text-red-500">*</span></label>
+                        <input type="text" id="ma_bn" required class="form-input font-bold" placeholder="LKTW-001">
                     </div>
                     <div>
-                        <label class="form-label">Ngày thu nhận T0</label>
-                        <input type="date" id="ngay_t0" required class="form-input">
+                        <label class="form-label text-blue-900">MỐC ĐÁNH GIÁ HIỆN TẠI <span class="text-red-500">*</span></label>
+                        <select id="moc_danh_gia" class="form-input font-bold text-blue-700 border-blue-400" onchange="handleMocDanhGiaChange()">
+                            <option value="T0">T0 — Dữ liệu nền (24-48h sau ICU)</option>
+                            <option value="T1">T1 — Ra viện</option>
+                            <option value="T2">T2 — Sau 3 tháng</option>
+                            <option value="T3">T3 — Sau 6 tháng</option>
+                            <option value="T4">T4 — Sau 12 tháng</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label">Ngày thu thập số liệu</label>
+                        <input type="date" id="ngay_thu_thap" required class="form-input">
                     </div>
                     <div>
                         <label class="form-label">Người thu thập</label>
-                        <input type="text" id="nguoi_thu_thap" required class="form-input" placeholder="Tên NCV">
+                        <input type="text" id="nguoi_thu_thap" required class="form-input">
                     </div>
                     <div>
-                        <label class="form-label">Nguồn ICU & Phân nhóm</label>
-                        <div class="space-y-1">
-                            <select id="nguon_icu" class="form-input" required>
-                                <option value="">-- Chọn nguồn ICU --</option>
-                                <option value="BVLKTW">ICU Bệnh viện Lão khoa TW</option>
-                                <option value="BVMai">ICU Bệnh viện Bạch Mai</option>
-                            </select>
-                            <select id="phan_nhom" class="form-input" required>
-                                <option value="">-- Chọn phân nhóm --</option>
-                                <option value="SDU">Nhóm CAN THIỆP (SDU)</option>
-                                <option value="CHUNG">Nhóm CHỨNG (Khoa nội)</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="section-card">
-                <h2 class="text-base font-bold text-blue-900 border-b pb-2 mb-4">PHẦN I: THÔNG TIN CHUNG THÀNH VIÊN</h2>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div>
-                        <label class="form-label">A01. Họ và tên bệnh nhân</label>
-                        <input type="text" id="a01_hoten" class="form-input" placeholder="VIẾT HOA CÓ DẤU">
-                    </div>
-                    <div>
-                        <label class="form-label">A02. Giới tính</label>
-                        <div class="radio-group py-2">
-                            <label class="radio-label"><input type="radio" name="a02_gioitinh" value="0"> Nam</label>
-                            <label class="radio-label"><input type="radio" name="a02_gioitinh" value="1"> Nữ</label>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <div>
-                            <label class="form-label">A03. Năm sinh</label>
-                            <input type="number" id="a03_namsinh" class="form-input" placeholder="19xx">
-                        </div>
-                        <div>
-                            <label class="form-label">Tuổi (Tự tính)</label>
-                            <input type="number" id="a03_tuoi" readonly class="form-input bg-gray-50 font-bold text-blue-600">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="form-label">A04. Trình độ học vấn</label>
-                        <select id="a04_hocvan" class="form-input">
-                            <option value="0">Tiểu học</option>
-                            <option value="1">THCS</option>
-                            <option value="2">THPT</option>
-                            <option value="3">Đại học</option>
-                            <option value="4">Sau đại học</option>
-                            <option value="999">Không rõ</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="form-label">A05. Nghề nghiệp hiện tại</label>
-                        <select id="a05_nghenghip" class="form-input" onchange="toggleInput(this, 'a05_khac')">
-                            <option value="0">Hưu trí / không làm việc</option>
-                            <option value="1">Đang đi làm</option>
-                            <option value="2">Khác</option>
-                        </select>
-                        <input type="text" id="a05_khac" class="form-input mt-1 hidden" placeholder="Ghi rõ nghề nghiệp...">
-                    </div>
-                    <div>
-                        <label class="form-label">A06. Tình trạng hôn nhân</label>
-                        <select id="a06_honnhan" class="form-input">
-                            <option value="0">Có vợ/chồng</option>
-                            <option value="1">Độc thân</option>
-                            <option value="2">Ly dị/ly thân</option>
-                            <option value="3">Góa</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="form-label">A07. Hiện đang sống với</label>
-                        <select id="a07_songvoi" class="form-input">
-                            <option value="0">Vợ/chồng/con</option>
-                            <option value="1">Người chăm sóc</option>
-                            <option value="2">Sống một mình</option>
-                            <option value="3">Khác</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="form-label">A08. Khu vực sinh sống</label>
-                        <select id="a08_khuvuc" class="form-input">
-                            <option value="0">Nông thôn</option>
-                            <option value="1">Thành thị</option>
-                            <option value="2">Ngoại thành / vùng ven</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="form-label">A09. Điều kiện kinh tế</label>
-                        <select id="a09_kinhte" class="form-input">
-                            <option value="1">Trung bình</option>
-                            <option value="0">Khá giả</option>
-                            <option value="2">Khó khăn</option>
-                            <option value="3">Hộ nghèo/cận nghèo</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="form-label">A10. Bảo hiểm y tế</label>
-                        <div class="flex gap-2">
-                            <select id="a10_bhyte" class="form-input w-1/3" onchange="toggleInput(this, 'a10_loai', '0')">
-                                <option value="0">Có</option>
-                                <option value="1">Không</option>
-                            </select>
-                            <input type="text" id="a10_loai" class="form-input w-2/3" placeholder="Loại thẻ BHYT...">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="form-label">A11. SĐT liên lạc (Chính + Phụ)</label>
-                        <input type="text" id="a11_sdt" class="form-input" placeholder="Số điện thoại...">
-                    </div>
-                </div>
-            </div>
-
-            <div class="section-card">
-                <h3 class="text-sm font-bold text-gray-700 mb-3">6.3. Tình trạng sử dụng thuốc lá và rượu bia (Hỏi tại T0)</h3>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div>
-                        <label class="form-label">L01. Hiện tại đang hút thuốc?</label>
-                        <select id="l01_hutthuoc" class="form-input"><option value="0">Không</option><option value="1">Có</option></select>
-                    </div>
-                    <div>
-                        <label class="form-label">L02. Trước đây từng hút thường xuyên?</label>
-                        <select id="l02_truocday" class="form-input" onchange="toggleInput(this, 'l03_baonam', '1')"><option value="0">Không</option><option value="1">Có</option></select>
-                    </div>
-                    <div>
-                        <label class="form-label">L03. Số lượng (bao.năm)</label>
-                        <input type="number" id="l03_baonam" class="form-input hidden" placeholder="Điền số bao.năm">
-                    </div>
-                    <div>
-                        <label class="form-label">L04. Thường xuyên uống rượu/bia?</label>
-                        <select id="l04_ruoubia" class="form-input" onchange="toggleAlcohol(this)"><option value="0">Không</option><option value="1">Có</option></select>
-                    </div>
-                    <div class="alcohol-fields hidden">
-                        <label class="form-label">L05. Tần suất uống</label>
-                        <select id="l05_tansuat" class="form-input">
-                            <option value="Vài tháng 1 lần">Vài tháng 1 lần</option>
-                            <option value="1 lần/tháng">1 lần/tháng</option>
-                            <option value="1 lần/tuần">1 lần/tuần</option>
-                            <option value="2–5 lần/tuần">2–5 lần/tuần</option>
-                            <option value="Hàng ngày">Hàng ngày</option>
-                        </select>
-                    </div>
-                    <div class="alcohol-fields hidden">
-                        <label class="form-label">L06. Số đơn vị rượu/lần uống</label>
-                        <input type="number" step="0.1" id="l06_donvi" class="form-input" placeholder="1 lon bia = 1đv">
-                    </div>
-                </div>
-            </div>
-
-            <div class="section-card">
-                <h2 class="text-base font-bold text-blue-900 border-b pb-2 mb-4">PHẦN II: THÔNG TIN HỒI SỨC TẠI ICU (Tra cứu hồ sơ)</h2>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div>
-                        <label class="form-label">B01. Ngày nhập ICU</label>
-                        <input type="date" id="b01_nhap" class="form-input">
-                    </div>
-                    <div>
-                        <label class="form-label">B01. Ngày xuất ICU</label>
-                        <input type="date" id="b01_xuat" class="form-input">
-                    </div>
-                    <div>
-                        <label class="form-label">B02. Thời gian nằm ICU (ngày)</label>
-                        <input type="number" id="b02_ngay_icu" readonly class="form-input bg-gray-50 text-blue-600 font-bold">
-                    </div>
-                    <div class="md:col-span-2">
-                        <label class="form-label">B03. Chẩn đoán nhập ICU (Chính)</label>
-                        <input type="text" id="b03_chandoan" class="form-input" placeholder="Ghi rõ chẩn đoán bệnh chính...">
-                    </div>
-                    <div>
-                        <label class="form-label">B04. Thời gian thở máy xâm nhập (ngày)</label>
-                        <input type="number" id="b04_thomay" class="form-input" placeholder="0 nếu không thở máy">
-                    </div>
-                    <div>
-                        <label class="form-label">B05. Điểm APACHE II nhập ICU</label>
-                        <input type="number" id="b05_apache" min="0" max="71" class="form-input" placeholder="0 - 71 điểm">
-                    </div>
-                    <div>
-                        <label class="form-label">B06. Điểm SOFA tối đa trong ICU</label>
-                        <input type="number" id="b06_sofa" min="0" max="24" class="form-input" placeholder="0 - 24 điểm">
-                    </div>
-                    <div>
-                        <label class="form-label">B07. Số ngày sảng trong ICU (CAM-ICU +)</label>
-                        <input type="number" id="b07_ngaysang" class="form-input" placeholder="0 nếu không có sảng">
-                    </div>
-                    <div>
-                        <label class="form-label">B08. Benzodiazepines quy đổi Midazolam (mg)</label>
-                        <input type="number" id="b08_benzo" class="form-input" placeholder="Diazepam x 0.5, Lorazepam x 3.3">
-                    </div>
-                    <div>
-                        <label class="form-label">B09. Opioid quy đổi Morphine (mg)</label>
-                        <input type="number" id="b09_opioid" class="form-input">
-                    </div>
-                    <div>
-                        <label class="form-label">B10. Tuân thủ gói ABCDEF (0–6đ)</label>
-                        <input type="number" id="b10_abcdef" min="0" max="6" class="form-input" placeholder="Mỗi mục A-F đạt tính 1đ">
-                    </div>
-                    <div>
-                        <label class="form-label">B11. Điểm NRS-pain trung bình (hoặc CPOT)</label>
-                        <input type="number" step="0.1" id="b11_nrspain" min="0" max="10" class="form-input" placeholder="Thang điểm 0 - 10">
-                    </div>
-                    <div>
-                        <label class="form-label">B12. Nuôi ăn qua đường miệng tại ICU</label>
-                        <select id="b12_nuoian" class="form-input">
-                            <option value="0">Không (NPO hoàn toàn)</option>
-                            <option value="1">Có (Dinh dưỡng đường miệng)</option>
-                            <option value="2">Sonde dạ dày / TPN</option>
+                        <label class="form-label">Hình thức đánh giá</label>
+                        <select id="hinh_thuc_dg" class="form-input">
+                            <option value="Trực tiếp">Gặp trực tiếp[cite: 1]</option>
+                            <option value="Điện thoại">Qua điện thoại (T-MoCA...)[cite: 1]</option>
                         </select>
                     </div>
                 </div>
             </div>
 
-            <div class="section-card">
-                <h2 class="text-base font-bold text-blue-900 border-b pb-2 mb-4">PHẦN III: ĐÁNH GIÁ TẠI T0 – DỮ LIỆU NỀN (24–48h sau chuyển khoa)</h2>
-                
-                <div class="mb-6">
-                    <h3 class="text-sm font-bold text-gray-700 bg-gray-100 p-2 rounded mb-3 flex justify-between">
-                        <span>3.1. Chỉ số Bệnh đồng mắc Charlson (CCI)</span>
-                        <span class="text-blue-700">TỔNG ĐIỂM CCI: <span id="cci_total">0</span> điểm</span>
-                    </h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2" id="cci_container">
-                        </div>
-                </div>
-
-                <div class="mb-6">
-                    <h3 class="text-sm font-bold text-gray-700 bg-gray-100 p-2 rounded mb-3 flex justify-between">
-                        <span>3.2. Clinical Frailty Scale (CFS) — 2 TUẦN TRƯỚC BỆNH CẤP</span>
-                    </h3>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-                        <div>
-                            <label class="form-label">Chọn mức độ suy yếu lâm sàng (1-9):</label>
-                            <select id="cfs_score" class="form-input" required>
-                                <option value="1">Mức 1: Rất khỏe</option>
-                                <option value="2">Mức 2: Khỏe</option>
-                                <option value="3">Mức 3: Khá khỏe</option>
-                                <option value="4">Mức 4: Dễ mắc bệnh</option>
-                                <option value="5">Mức 5: Suy yếu nhẹ</option>
-                                <option value="6">Mức 6: Suy yếu vừa</option>
-                                <option value="7">Mức 7: Suy yếu nặng</option>
-                                <option value="8">Mức 8: Rất nặng</option>
-                                <option value="9">Mức 9: Cuối đời</option>
-                            </select>
-                        </div>
-                        <div class="md:col-span-2 p-3 bg-yellow-50 text-xs text-yellow-800 rounded border border-yellow-200 mt-4">
-                            <strong>Lưu ý tiêu chuẩn loại trừ:</strong> CFS 7-9 kết hợp với chỉ số Barthel trước bệnh ≤ 20 điểm thuộc nhóm tiêu chuẩn loại trừ khỏi nghiên cứu.
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mb-6">
-                    <h3 class="text-sm font-bold text-gray-700 bg-gray-100 p-2 rounded mb-3 flex justify-between">
-                        <span>3.3. Chỉ số Barthel (Độc lập chức năng sinh hoạt)</span>
-                        <div class="text-xs space-x-4">
-                            <span class="text-green-700 font-bold">Trước bệnh: <span id="barthel_before_total">0</span>/100</span>
-                            <span class="text-blue-700 font-bold">Hiện tại T0: <span id="barthel_now_total">0</span>/100</span>
-                        </div>
-                    </h3>
-                    <div class="overflow-x-auto">
-                        <table class="w-full border-collapse">
-                            <thead>
-                                <tr>
-                                    <th class="table-th w-2/5">Hoạt động sinh hoạt cơ bản</th>
-                                    <th class="table-th w-3/10">Tình trạng TRƯỚC BỆNH</th>
-                                    <th class="table-th w-3/10">Tình trạng HIỆN TẠI (T0)</th>
-                                </tr>
-                            </thead>
-                            <tbody id="barthel_table_body">
-                                </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div class="mb-6">
-                    <h3 class="text-sm font-bold text-gray-700 bg-gray-100 p-2 rounded mb-3 flex justify-between">
-                        <span>3.4. Thang điểm Sức mạnh cơ MRC (Đánh giá Yếu cơ cơ mắc phải tại ICU)</span>
-                        <span class="text-blue-700">Tổng điểm MRC: <span id="mrc_total">0</span>/60 (<span id="mrc_status" class="font-bold">Theo dõi</span>)</span>
-                    </h3>
-                    <p class="text-xs text-gray-500 mb-2">Quy ước điểm: 0=Liệt hoàn toàn | 1=Co cơ | 2=Vận động loại bỏ trọng lực | 3=Chống trọng lực | 4=Chống kháng lực | 5=Bình thường.</p>
-                    <div class="overflow-x-auto">
-                        <table class="w-full border-collapse">
-                            <thead>
-                                <tr>
-                                    <th class="table-th">Nhóm cơ kiểm tra</th>
-                                    <th class="table-th text-center">Tay / Chân PHẢI (0-5)</th>
-                                    <th class="table-th text-center">Tay / Chân TRÁI (0-5)</th>
-                                </tr>
-                            </thead>
-                            <tbody id="mrc_table_body">
-                                </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div class="mb-6">
-                    <h3 class="text-sm font-bold text-gray-700 bg-gray-100 p-2 rounded mb-3">3.5. Lực bóp tay (Handgrip) & Nghiệm pháp TUG</h3>
+            <!-- KHỐI 1: THÔNG TIN LÂM SÀNG NỀN (Chỉ nhập tại T0) -->
+            <div id="khoi_lam_sang_nen" class="space-y-6">
+                <!-- Phần I & Phần II gom gọn -->
+                <div class="section-card">
+                    <h2 class="text-base font-bold text-blue-900 border-b pb-2 mb-4">THÔNG TIN HÀNH CHÍNH & HỒI SỨC ICU (Chỉ nhập tại T0)[cite: 1]</h2>
                     <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
                         <div>
-                            <label class="form-label">Lực bóp tay PHẢI (kg)</label>
-                            <input type="number" step="0.1" id="f01_handgrip_r" class="form-input" placeholder="Lấy giá trị lớn nhất">
+                            <label class="form-label">Họ và tên</label>
+                            <input type="text" id="a01_hoten" class="form-input">
                         </div>
                         <div>
-                            <label class="form-label">Lực bóp tay TRÁI (kg)</label>
-                            <input type="number" step="0.1" id="f02_handgrip_l" class="form-input" placeholder="Lấy giá trị lớn nhất">
+                            <label class="form-label">Năm sinh</label>
+                            <input type="number" id="a03_namsinh" class="form-input">
                         </div>
                         <div>
-                            <label class="form-label">Có thực hiện được TUG?</label>
-                            <select id="f04_tug_able" class="form-input" onchange="toggleInput(this, 'f03_tug_time', 'Có', true)">
-                                <option value="Có">Có thực hiện được</option>
-                                <option value="Không">Không (Yếu / Không đi được)</option>
+                            <label class="form-label">Nguồn ICU</label>
+                            <select id="nguon_icu" class="form-input">
+                                <option value="BVLKTW">ICU Bệnh viện Lão khoa TW[cite: 1]</option>
+                                <option value="BVMai">ICU Bệnh viện Bạch Mai[cite: 1]</option>
                             </select>
                         </div>
                         <div>
-                            <label class="form-label">Thời gian TUG (Giây)</label>
-                            <input type="number" step="0.1" id="f03_tug_time" class="form-input" placeholder="Ngưỡng bình thường <12s">
+                            <label class="form-label">Phân nhóm</label>
+                            <select id="phan_nhom" class="form-input">
+                                <option value="SDU">Nhóm CAN THIỆP (SDU)[cite: 1]</option>
+                                <option value="CHUNG">Nhóm CHỨNG (Khoa nội)[cite: 1]</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">Thời gian nằm ICU (ngày)</label>
+                            <input type="number" id="b02_ngay_icu" class="form-input">
+                        </div>
+                        <div>
+                            <label class="form-label">APACHE II tại ICU</label>
+                            <input type="number" id="b05_apache" class="form-input">
+                        </div>
+                        <div>
+                            <label class="form-label">SOFA tối đa trong ICU</label>
+                            <input type="number" id="b06_sofa" class="form-input">
+                        </div>
+                        <div>
+                            <label class="form-label">Số ngày sảng tại ICU</label>
+                            <input type="number" id="b07_ngaysang" class="form-input">
                         </div>
                     </div>
                 </div>
 
-                <div class="mb-6">
-                    <h3 class="text-sm font-bold text-gray-700 bg-gray-100 p-2 rounded mb-3 flex justify-between">
-                        <span>3.6. Trắc nghiệm chức năng nhận thức Montreal (MoCA)</span>
-                        <span class="text-blue-700 font-bold">Tổng điểm MoCA: <span id="moca_total">0</span>/30</span>
-                    </h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-3">
+                <!-- 3.1. Charlson (CCI) & 3.2. CFS -->
+                <div class="section-card">
+                    <h2 class="text-base font-bold text-blue-900 border-b pb-2 mb-4">ĐÁNH GIÁ SƠ BỘ LÚC VÀO (CCI & CFS)[cite: 1]</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="md:col-span-2">
+                            <h3 class="text-xs font-bold uppercase text-gray-600 mb-2">3.1. Bệnh đồng mắc Charlson (CCI) — Tổng: <span id="cci_total" class="text-blue-600 font-bold">0</span>đ</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 h-48 overflow-y-auto border p-2 rounded-lg" id="cci_container"></div>
+                        </div>
                         <div>
-                            <label class="form-label">Hình thức đánh giá MoCA</label>
-                            <select id="moca_method" class="form-input">
-                                <option value="Trực tiếp">MoCA trực tiếp tại giường (Ưu tiên)</option>
-                                <option value="Qua điện thoại">T-MoCA qua điện thoại</option>
+                            <h3 class="text-xs font-bold uppercase text-gray-600 mb-2">3.2. Clinical Frailty Scale (CFS)[cite: 1]</h3>
+                            <select id="cfs_score" class="form-input">
+                                <option value="1">1. Rất khỏe[cite: 1]</option>
+                                <option value="2">2. Khỏe[cite: 1]</option>
+                                <option value="3">3. Khá khỏe[cite: 1]</option>
+                                <option value="4">4. Dễ mắc bệnh[cite: 1]</option>
+                                <option value="5">5. Suy yếu nhẹ[cite: 1]</option>
+                                <option value="6">6. Suy yếu TB[cite: 1]</option>
+                                <option value="7">7. Suy yếu nặng[cite: 1]</option>
+                                <option value="8">8. Rất nặng[cite: 1]</option>
+                                <option value="9">9. Cuối đời[cite: 1]</option>
                             </select>
-                        </div>
-                        <div>
-                            <label class="form-label">Cộng điểm học vấn (Nhập học vấn hệ năm)</label>
-                            <select id="moca_edu_add" class="form-input" onchange="calculateMoCA()">
-                                <option value="0">Học vấn > 12 năm (Không cộng điểm)</option>
-                                <option value="1">Học vấn ≤ 12 năm (Tự động +1 điểm nền)</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-4 gap-3 bg-gray-50 p-4 rounded-lg" id="moca_fields_container">
-                        </div>
-                </div>
-
-                <div class="mb-6">
-                    <h3 class="text-sm font-bold text-gray-700 bg-gray-100 p-2 rounded mb-3 flex justify-between">
-                        <span>3.7. Thang điểm sàng lọc sảng cấp tính CAM</span>
-                        <span class="text-red-600 font-bold">KẾT LUẬN: <span id="cam_result">ÂM TÍNH (Không sảng)</span></span>
-                    </h3>
-                    <div class="space-y-2 text-sm bg-white p-3 border rounded-lg">
-                        <label class="flex items-start gap-2 p-1 hover:bg-gray-50"><input type="checkbox" id="ca1" class="mt-1 cam-cb"> <div><strong>CA1. Khởi phát cấp tính và dao động:</strong> Thay đổi trạng thái ý thức cấp hoặc dao động trong ngày.</div></label>
-                        <label class="flex items-start gap-2 p-1 hover:bg-gray-50"><input type="checkbox" id="ca2" class="mt-1 cam-cb"> <div><strong>CA2. Rối loạn chú ý:</strong> Khó tập trung, giảm chú ý (sai sót khi test chuỗi âm gõ tay).</div></label>
-                        <label class="flex items-start gap-2 p-1 hover:bg-gray-50"><input type="checkbox" id="ca3" class="mt-1 cam-cb"> <div><strong>CA3. Rối loạn ý thức:</strong> Biểu hiện RASS khác 0 (Kích động hoặc lơ mơ ngủ gà).</div></label>
-                        <label class="flex items-start gap-2 p-1 hover:bg-gray-50"><input type="checkbox" id="ca4" class="mt-1 cam-cb"> <div><strong>CA4. Tư duy lộn xộn:</strong> Nói lan man, lạc đề, không nhất quán tư duy logic.</div></label>
-                    </div>
-                </div>
-
-                <div>
-                    <h3 class="text-sm font-bold text-gray-700 bg-gray-100 p-2 rounded mb-3 flex justify-between">
-                        <span>3.8. Sàng lọc nguy cơ dinh dưỡng NRS-2002 (Bước 1 sơ bộ)</span>
-                        <span class="text-blue-700 font-bold">Điểm NRS-2002: <span id="nrs_total">0</span>đ → <span id="nrs_status">Không nguy cơ</span></span>
-                    </h3>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-gray-50 p-4 rounded-lg">
-                        <div class="grid grid-cols-2 gap-2">
-                            <div><label class="form-label">Cân nặng (kg)</label><input type="number" id="nrs_weight" class="form-input" placeholder="kg"></div>
-                            <div><label class="form-label">Chiều cao (m)</label><input type="number" step="0.01" id="nrs_height" class="form-input" placeholder="m"></div>
-                        </div>
-                        <div>
-                            <label class="form-label">BMI tính toán tự động</label>
-                            <input type="number" step="0.1" id="nrs_bmi" readonly class="form-input bg-gray-100 font-bold">
-                        </div>
-                        <div class="flex items-center pt-5">
-                            <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="n01_bmi_low" disabled> BMI &lt; 20.5 kg/m² (+1 điểm)</label>
-                        </div>
-                        <div class="md:col-span-3 space-y-2 border-t pt-2 mt-2">
-                            <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="n02_sutcan" class="nrs-calc"> N02. Bệnh nhân có sụt cân không mong muốn trong 3 tháng qua (+1 điểm)</label>
-                            <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="n03_anit" class="nrs-calc"> N03. Bệnh nhân ăn uống giảm/ít đi rõ rệt trong tuần vừa qua (+1 điểm)</label>
-                            <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="n04_benhnang" class="nrs-calc"> N04. Bệnh nhân có bệnh lý mức độ nặng (Mắc tại ICU APACHE II ≥ 10) (+1 điểm)</label>
-                            <label class="flex items-center gap-2 text-sm text-blue-700"><input type="checkbox" id="n06_tuoi70" disabled> N06. Tuổi bệnh nhân lớn hơn hoặc bằng 70 tuổi (+1 điểm nền tự động)</label>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="section-card">
-                <h2 class="text-base font-bold text-blue-900 border-b pb-2 mb-4">PHẦN VI: KẾT CỤC LÂM SÀNG LẦN NHẬP VIỆN CHỈ SỐ</h2>
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-                    <div>
-                        <label class="form-label">P01. Ngày vào SDU/Khoa nội</label>
-                        <input type="date" id="p01_ngay_vao_sdu" class="form-input">
+            <!-- KHỐI 2: CÁC THANG ĐO ĐÁNH GIÁ THEO DÕI DỌC (T0 - T4) -->
+            <div id="khoi_theo_doi_doc" class="space-y-6">
+                
+                <!-- MIỀN THỂ CHẤT: BARTHEL, MRC, HANDGRIP, TUG -->
+                <div class="section-card">
+                    <h2 class="text-base font-bold text-green-800 border-b pb-2 mb-4">MIỀN THỂ CHẤT & CHỨC NĂNG[cite: 1]</h2>
+                    
+                    <!-- Barthel Index -->
+                    <div class="mb-6 border-b pb-6">
+                        <h3 class="text-sm font-bold text-gray-700 mb-2 flex justify-between">
+                            <span>3.3. Chỉ số Barthel (Chỉ nhập mốc hiện tại)[cite: 1]</span>
+                            <span class="text-green-700">TỔNG ĐIỂM BARTHEL: <span id="barthel_total" class="font-bold">0</span>/100đ</span>
+                        </h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead>
+                                    <tr>
+                                        <th class="table-th w-1/2">Hoạt động</th>
+                                        <th class="table-th w-1/2">Mức độ độc lập[cite: 1]</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="barthel_table_body"></tbody>
+                            </table>
+                        </div>
                     </div>
-                    <div>
-                        <label class="form-label">P02. Ngày xuất viện</label>
-                        <input type="date" id="p02_ngay_ra_vien" class="form-input">
+
+                    <!-- Lực cơ MRC, Handgrip, TUG -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="text-sm font-bold text-gray-700 mb-2 flex justify-between">
+                                <span>3.4. Sức mạnh cơ MRC (0-60đ)[cite: 1]</span>
+                                <span class="text-blue-700">Tổng: <span id="mrc_total" class="font-bold">60</span>/60đ</span>
+                            </h3>
+                            <div class="h-48 overflow-y-auto border p-2 rounded-lg">
+                                <table class="w-full text-xs">
+                                    <tbody id="mrc_table_body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <h3 class="text-sm font-bold text-gray-700">3.5. Handgrip & Nghiệm pháp TUG[cite: 1]</h3>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div><label class="form-label text-xs">Lực bóp tay PHẢI (kg)[cite: 1]</label><input type="number" step="0.1" id="f01_handgrip_r" class="form-input"></div>
+                                <div><label class="form-label text-xs">Lực bóp tay TRÁI (kg)[cite: 1]</label><input type="number" step="0.1" id="f02_handgrip_l" class="form-input"></div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="form-label text-xs">Thực hiện được TUG?[cite: 1]</label>
+                                    <select id="f04_tug_able" class="form-input" onchange="toggleInput(this, 'f03_tug_time', 'Có', true)">
+                                        <option value="Có">Có[cite: 1]</option><option value="Không">Không[cite: 1]</option>
+                                    </select>
+                                </div>
+                                <div><label class="form-label text-xs">Thời gian TUG (giây)[cite: 1]</label><input type="number" step="0.1" id="f03_tug_time" class="form-input"></div>
+                            </div>
+                        </div>
                     </div>
-                    <div>
-                        <label class="form-label">P03. Ngày nằm SDU/Khoa nội</label>
-                        <input type="number" id="p03_time_sdu" readonly class="form-input bg-gray-50 text-blue-600 font-bold">
+                </div>
+
+                <!-- MIỀN NHẬN THỨC: MOCA & CAM -->
+                <div class="section-card">
+                    <h2 class="text-base font-bold text-purple-800 border-b pb-2 mb-4">MIỀN NHẬN THỨC (MoCA & SÀNG LỌC SẢNG)[cite: 1]</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="md:col-span-2">
+                            <h3 class="text-sm font-bold text-gray-700 mb-2 flex justify-between">
+                                <span>3.6. Trắc nghiệm nhận thức Montreal (MoCA)[cite: 1]</span>
+                                <span class="text-purple-700">Tổng điểm MoCA: <span id="moca_total" class="font-bold">0</span>/30đ</span>
+                            </h3>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 bg-gray-50 p-3 rounded-lg" id="moca_fields_container"></div>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-gray-700 mb-2 flex justify-between">
+                                <span>3.7. Sàng lọc sảng CAM[cite: 1]</span>
+                            </h3>
+                            <div class="space-y-1 text-xs bg-red-50 p-3 rounded-lg border border-red-100">
+                                <label class="flex items-center gap-2"><input type="checkbox" id="ca1" class="cam-cb"> CA1. Khởi phát cấp/dao động[cite: 1]</label>
+                                <label class="flex items-center gap-2"><input type="checkbox" id="ca2" class="cam-cb"> CA2. Rối loạn chú ý[cite: 1]</label>
+                                <label class="flex items-center gap-2"><input type="checkbox" id="ca3" class="cam-cb"> CA3. Rối loạn ý thức[cite: 1]</label>
+                                <label class="flex items-center gap-2"><input type="checkbox" id="ca4" class="cam-cb"> CA4. Tư duy lộn xộn[cite: 1]</label>
+                                <div class="pt-2 font-bold text-red-700 text-center border-t border-red-200 mt-2">Kết quả: <span id="cam_result">ÂM TÍNH[cite: 1]</span></div>
+                            </div>
+                        </div>
                     </div>
-                    <div>
-                        <label class="form-label">P04. Tổng thời gian nằm viện</label>
-                        <input type="number" id="p04_time_all" class="form-input" placeholder="Từ lúc vào viện đến xuất viện">
+                </div>
+
+                <!-- KÈM THÊM THANG ĐO TÂM THẦN TỪ T1 ĐẾN T4 (ẨN KHI Ở T0) -->
+                <div id="khoi_tam_than_pics" class="section-card hidden border-red-200 bg-gradient-to-b from-white to-red-50/10">
+                    <h2 class="text-base font-bold text-red-800 border-b pb-2 mb-4">PHẦN V: ĐÁNH GIÁ MIỀN TÂM THẦN (Áp dụng từ mốc T1 - T4)[cite: 1]</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- GAD-7 -->
+                        <div class="border p-3 rounded-xl bg-white shadow-xs">
+                            <h3 class="text-xs font-bold text-red-700 uppercase mb-2 flex justify-between">
+                                <span>5.1. Thang lo âu GAD-7[cite: 1]</span>
+                                <span>Tổng: <span id="gad7_total" class="font-bold text-sm">0</span>đ</span>
+                            </h3>
+                            <div class="space-y-2 h-64 overflow-y-auto pr-1 text-xs" id="gad7_container"></div>
+                        </div>
+
+                        <!-- GDS-15 -->
+                        <div class="border p-3 rounded-xl bg-white shadow-xs">
+                            <h3 class="text-xs font-bold text-red-700 uppercase mb-2 flex justify-between">
+                                <span>5.2. Thang trầm cảm GDS-15[cite: 1]</span>
+                                <span>Tổng: <span id="gds15_total" class="font-bold text-sm">0</span>đ</span>
+                            </h3>
+                            <div class="space-y-2 h-64 overflow-y-auto pr-1 text-xs" id="gds15_container"></div>
+                        </div>
+
+                        <!-- IES-R (PTSD) -->
+                        <div class="border p-3 rounded-xl bg-white shadow-xs">
+                            <h3 class="text-xs font-bold text-red-700 uppercase mb-2 flex justify-between">
+                                <span>5.3. Thang đo PTSD (IES-R)[cite: 1]</span>
+                                <span>Tổng: <span id="iesr_total" class="font-bold text-sm">0</span>đ</span>
+                            </h3>
+                            <p class="text-[10px] text-gray-400 mb-1">Đánh giá các trải nghiệm ám ảnh sau nằm điều trị tại ICU[cite: 1].</p>
+                            <div class="space-y-2 h-56 overflow-y-auto pr-1 text-xs" id="iesr_container"></div>
+                        </div>
                     </div>
-                    <div>
-                        <label class="form-label">P05. Tình trạng lúc ra viện</label>
-                        <select id="p05_status" class="form-input" onchange="toggleInput(this, 'p06_tuvong_group', 'Tử vong trong viện')">
-                            <option value="Ra viện về nhà">Ra viện về nhà</option>
-                            <option value="Chuyển cơ sở chăm sóc dài hạn">Chuyển cơ sở chăm sóc dài hạn</option>
-                            <option value="Tử vong trong viện">Tử vong trong viện</option>
-                        </select>
+                </div>
+
+                <!-- CHẤT LƯỢNG CUỘC SỐNG EQ-5D-5L -->
+                <div class="section-card">
+                    <h2 class="text-base font-bold text-teal-800 border-b pb-2 mb-4">5.4. CHẤT LƯỢNG CUỘC SỐNG (EQ-5D-5L & EQ-VAS)[cite: 1]</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs" id="eq5d_container"></div>
+                        <div class="bg-teal-50 p-4 rounded-xl border border-teal-100 flex flex-col justify-center">
+                            <label class="form-label text-teal-900 font-bold">THANG ĐO SỨC KHỎE TỔNG THỂ (EQ VAS)[cite: 1]</label>
+                            <input type="number" min="0" max="100" id="eq_vas" class="form-input text-lg font-bold text-teal-700" placeholder="0 (Tệ nhất) - 100 (Tốt nhất)[cite: 1]">
+                        </div>
                     </div>
-                    <div id="p06_tuvong_group" class="md:col-span-3 grid grid-cols-2 gap-2 hidden">
-                        <div><label class="form-label">P06. Ngày tử vong</label><input type="date" id="p06_date" class="form-input"></div>
-                        <div><label class="form-label">Nguyên nhân tử vong</label><input type="text" id="p06_reason" class="form-input" placeholder="Ghi rõ nguyên nhân..."></div>
+                </div>
+
+                <!-- ĐÁNH GIÁ KẾT LUẬN SƠ BỘ MIỀN PICS TỰ ĐỘNG -->
+                <div class="section-card bg-gray-900 text-white">
+                    <h2 class="text-sm font-bold tracking-wider uppercase text-gray-400 mb-3 border-b border-gray-700 pb-2">KẾT LUẬN LÂM SÀNG SƠ BỘ TẠI MỐC HIỆN TẠI[cite: 1]</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 text-center text-xs">
+                        <div class="p-2 border border-gray-700 rounded">
+                            <p class="text-gray-400">PICS - THỂ CHẤT[cite: 1]</p>
+                            <p id="status_pics_physical" class="font-bold text-sm mt-1 text-gray-300">Đang tính...</p>
+                        </div>
+                        <div class="p-2 border border-gray-700 rounded">
+                            <p class="text-gray-400">PICS - NHẬN THỨC[cite: 1]</p>
+                            <p id="status_pics_cognitive" class="font-bold text-sm mt-1 text-gray-300">Đang tính...</p>
+                        </div>
+                        <div class="p-2 border border-gray-700 rounded">
+                            <p class="text-gray-400">PICS - TÂM THẦN[cite: 1]</p>
+                            <p id="status_pics_mental" class="font-bold text-sm mt-1 text-gray-300">Đang tính...</p>
+                        </div>
+                        <div class="p-2 bg-blue-900 rounded font-bold border border-blue-700">
+                            <p class="text-blue-300">HỘI CHỨNG PICS TỔNG THỂ[cite: 1]</p>
+                            <p id="status_pics_overall" class="text-sm mt-1 text-white">Đang tính...</p>
+                        </div>
                     </div>
                 </div>
             </div>
 
+            <!-- CHỨC NĂNG LƯU TRỮ DỮ LIỆU -->
             <div class="p-4 bg-gray-100 rounded-xl flex flex-col sm:flex-row justify-end gap-4 border border-gray-200">
-                <button type="button" onclick="resetForm()" class="px-6 py-2 bg-gray-500 text-white font-semibold rounded-lg shadow hover:bg-gray-600 transition-colors">Xóa sạch Form làm lại</button>
-                <button type="submit" class="px-8 py-2 bg-blue-700 text-white font-bold rounded-lg shadow hover:bg-blue-800 transition-colors">XUẤT FILE SỐ LIỆU (JSON/EXCEL)</button>
+                <button type="button" onclick="resetForm()" class="px-6 py-2 bg-gray-500 text-white font-semibold rounded-lg text-sm hover:bg-gray-600 transition-all">Xóa sạch Form</button>
+                <button type="submit" class="px-8 py-2 bg-blue-700 text-white font-bold rounded-lg text-sm hover:bg-blue-800 transition-all">XUẤT DỮ LIỆU MỐC HIỆN TẠI (JSON)</button>
             </div>
         </form>
     </main>
